@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Aditya Mishra - Software Engineer and Backend Developer." />
+  <title>Aditya Mishra · Software Engineer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+    :root { --cream:#f8f1df; --paper:#fffaf0; --ink:#182332; --lime:#d8fa50; --green:#16734c; --blue:#35c5e8; --shadow:#182332; --muted:#607080; --line:4px; }
+    body.dark { --cream:#181a2e; --paper:#242943; --ink:#f8f1df; --lime:#ffcf5a; --green:#ef6680; --blue:#a27df5; --shadow:#0b0d18; --muted:#c2c5d1; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--cream); font-family:"Space Grotesk",sans-serif; transition:background .35s,color .35s; overflow-x:hidden; }
+    button,a { font:inherit; } a { color:inherit; }
+    .wrap { width:min(1160px,calc(100% - 36px)); margin:auto; }
+    .pixel-border { border:var(--line) solid var(--ink); box-shadow:7px 7px 0 var(--shadow); }
+    .site-header { position:sticky; top:12px; z-index:10; margin:12px auto 0; width:min(1160px,calc(100% - 36px)); background:var(--paper); }
+    nav { min-height:63px; padding:8px 12px 8px 18px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { font-family:"Archivo Black",sans-serif; letter-spacing:-1.5px; text-decoration:none; font-size:1.08rem; white-space:nowrap; }
+    .brand i { display:inline-block; width:11px; height:11px; background:var(--green); margin-right:6px; box-shadow:5px 5px 0 var(--blue); }
+    .nav-links { display:flex; gap:22px; font:500 .78rem "DM Mono",monospace; text-transform:uppercase; }
+    .nav-links a { text-decoration:none; }
+    .nav-links a:hover { color:var(--green); }
+    .theme-toggle { cursor:pointer; border:3px solid var(--ink); color:var(--ink); background:var(--lime); min-height:39px; padding:0 12px; font:500 .72rem "DM Mono",monospace; text-transform:uppercase; box-shadow:3px 3px 0 var(--ink); }
+    .theme-toggle:active,.button:active { transform:translate(3px,3px); box-shadow:none; }
+    .hero { min-height:680px; padding:126px 0 65px; position:relative; overflow:hidden; isolation:isolate; }
+    .pixel-sky { position:absolute; inset:0; z-index:-2; opacity:.98; background:linear-gradient(#a5f3f5 0 43%,#d9f7d7 43% 45%,#8edc59 45% 100%); }
+    body.dark .pixel-sky { background:linear-gradient(#49366e 0 36%,#b95370 36% 51%,#e98978 51% 100%); }
+    .sun { position:absolute; right:10%; top:112px; width:150px; height:150px; background:#fff6b4; border:var(--line) solid var(--ink); box-shadow:7px 7px 0 var(--ink); z-index:-1; }
+    body.dark .sun { background:#ffd062; }
+    .mountain { position:absolute; bottom:0; z-index:-1; clip-path:polygon(0 100%,0 88%,21% 52%,34% 73%,52% 20%,70% 72%,82% 42%,100% 76%,100% 100%); height:355px; width:100%; background:linear-gradient(135deg,#31556d 0 45%,#f4f2e9 45% 49%,#7891a4 49% 100%); }
+    .mountain::after { content:""; position:absolute; inset:38% 0 0; background:repeating-linear-gradient(0deg,transparent 0 12px,rgba(0,0,0,.08) 12px 17px); }
+    body.dark .mountain { background:linear-gradient(135deg,#262244 0 45%,#e66583 45% 49%,#5b376d 49% 100%); }
+    .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; align-items:end; gap:35px; }
+    .eyebrow,.section-kicker { font:500 .78rem "DM Mono",monospace; text-transform:uppercase; letter-spacing:.08em; margin:0 0 14px; }
+    .eyebrow span { color:var(--green); font-size:1.3em; }
+    h1 { font:normal clamp(3.35rem,8vw,7.35rem)/.88 "Archivo Black",sans-serif; letter-spacing:-.08em; margin:0; max-width:760px; }
+    h1 em { font-style:normal; color:var(--green); text-shadow:4px 4px 0 var(--ink); }
+    .hero-copy { font-size:clamp(1.05rem,2vw,1.34rem); font-weight:600; max-width:540px; margin:24px 0; line-height:1.4; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .button { cursor:pointer; display:inline-flex; justify-content:center; align-items:center; min-height:51px; border:3px solid var(--ink); padding:0 18px; text-decoration:none; font-weight:700; background:var(--lime); color:var(--ink); box-shadow:5px 5px 0 var(--ink); }
+    .button.alt { background:var(--paper); color:var(--ink); }
+    .hero-badge { justify-self:end; width:min(100%,310px); padding:23px; background:var(--paper); align-self:center; }
+    .badge-head { display:flex; justify-content:space-between; font:500 .72rem "DM Mono",monospace; margin-bottom:24px; }
+    /* A compact 8-bit explorer face, built from the supplied Minecraft-face reference. */
+    .avatar { width:108px; height:108px; margin:auto; border:3px solid var(--ink); image-rendering:pixelated; box-shadow:8px 8px 0 var(--blue); background:
+      /* beard and neckline */ linear-gradient(#4a2a1c 0 0) 20% 82%/60% 18% no-repeat,
+      /* mouth */ linear-gradient(#7d4836 0 0) 50% 72%/20% 6% no-repeat,
+      /* nose */ linear-gradient(#a9664b 0 0) 50% 58%/19% 19% no-repeat,
+      /* left eye */ linear-gradient(90deg,#faf5e9 0 43%,#4d56a4 43% 75%,#201a20 75%) 20% 43%/24% 15% no-repeat,
+      /* right eye */ linear-gradient(90deg,#201a20 0 25%,#4d56a4 25% 57%,#faf5e9 57%) 80% 43%/24% 15% no-repeat,
+      /* sideburns */ linear-gradient(#3a2116 0 0) 8% 40%/14% 47% no-repeat, linear-gradient(#3a2116 0 0) 92% 40%/14% 47% no-repeat,
+      /* hair fringe */ linear-gradient(90deg,#3a2116 0 27%,transparent 27% 72%,#3a2116 72%) 50% 23%/100% 25% no-repeat,
+      /* face */ #b87858; }
+    .status { display:flex; gap:8px; align-items:center; margin-top:28px; padding-top:13px; border-top:2px dashed var(--ink); font:500 .74rem "DM Mono",monospace; }
+    .status b { width:10px; height:10px; background:#37bf5a; border:2px solid var(--ink); }
+    .profile-resume { display:block; margin-top:16px; padding:10px; border:2px solid var(--ink); color:var(--ink); background:var(--lime); text-align:center; text-decoration:none; font:700 .7rem "DM Mono",monospace; letter-spacing:.03em; }
+    .profile-resume:hover { background:var(--blue); }
+    .terminal-shell { background:#171d24; color:#e9f5dc; box-shadow:8px 8px 0 var(--shadow); overflow:hidden; }
+    .terminal-shell.is-minimized .terminal, .terminal-shell.is-minimized .command-suggestions { display:none; }
+    .terminal-shell.is-maximized { position:fixed; inset:22px; z-index:30; width:auto; max-width:none; margin:0; overflow:auto; }
+    .terminal-shell.is-maximized .terminal { min-height:calc(100vh - 180px); }
+    .terminal-shell.is-closed { display:none; }
+    .terminal-bar { display:flex; align-items:center; justify-content:space-between; padding:13px 16px; background:#455a43; border-bottom:3px solid var(--ink); color:#fffdf2; font:10px "Press Start 2P",monospace; }
+    .terminal-lights { display:flex; gap:7px; } .terminal-lights button { cursor:pointer; width:13px; height:13px; padding:0; border:2px solid #17201a; background:#d95151; } .terminal-lights button:nth-child(2){background:#e6c455}.terminal-lights button:nth-child(3){background:#66bd62}.terminal-lights button:hover,.terminal-lights button:focus-visible { outline:2px solid #fff; outline-offset:2px; filter:brightness(1.2); }
+    .terminal { min-height:330px; padding:20px; font:14px/1.7 "DM Mono",monospace; background:linear-gradient(rgba(255,255,255,.025) 50%,transparent 50%); background-size:100% 4px; }
+    .terminal-output { min-height:184px; max-height:270px; overflow:auto; padding-right:5px; } .terminal-output p { margin:0 0 11px; white-space:pre-wrap; }
+    .term-welcome { color:#a4ec7a; } .term-prompt { color:#72d9f0; } .term-answer { color:#f4eddc; } .term-error { color:#ff9a89; }
+    .terminal-input-row { display:flex; align-items:center; gap:8px; margin-top:10px; border-top:1px dashed #779078; padding-top:14px; } .terminal-input-row label { color:#a4ec7a; white-space:nowrap; }
+    #terminalInput { min-width:0; flex:1; padding:0; color:#fff; background:transparent; border:0; outline:0; font:inherit; caret-color:#a4ec7a; }
+    .cursor { width:9px; height:17px; background:#a4ec7a; animation:blink 1s steps(2,start) infinite; } @keyframes blink { 50% { opacity:0; } }
+    .command-suggestions { display:flex; flex-wrap:wrap; gap:8px; padding:0 20px 19px; background:#171d24; } .command-suggestions button { cursor:pointer; color:#dff4d0; background:#283a2b; border:2px solid #6d9270; padding:7px 9px; font:9px "Press Start 2P",monospace; } .command-suggestions button:hover { color:#182332; background:#a4ec7a; }
+    .reopen-terminal { display:none; margin-top:18px; cursor:pointer; padding:13px 15px; color:var(--ink); background:var(--lime); border:3px solid var(--ink); box-shadow:4px 4px 0 var(--shadow); font:10px "Press Start 2P",monospace; } .reopen-terminal.visible { display:inline-block; }
+    section { padding:88px 0; }
+    .section-title { display:flex; align-items:baseline; gap:16px; margin-bottom:32px; }
+    h2 { font:normal clamp(2.2rem,5vw,4.2rem)/.9 "Archivo Black",sans-serif; letter-spacing:-.06em; margin:0; }
+    .section-no { font:500 .82rem "DM Mono",monospace; color:var(--green); }
+    .skill-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
+    .skill { position:relative; min-height:205px; padding:20px; background:var(--paper); overflow:hidden; transition:transform .2s; }
+    .skill:hover { transform:translate(-4px,-4px); }
+    .skill-number { font:500 .74rem "DM Mono",monospace; color:var(--muted); }
+    .skill h3 { position:absolute; bottom:16px; margin:0; font:normal clamp(2rem,4.2vw,3.7rem)/.9 "Archivo Black",sans-serif; letter-spacing:-.07em; }
+    .skill .block { position:absolute; right:20px; top:30px; width:58px; height:58px; background:var(--blue); border:3px solid var(--ink); box-shadow:7px 7px 0 var(--ink); }
+    .skill:nth-child(2) .block { background:var(--lime); border-radius:50%; } .skill:nth-child(3) .block { background:var(--green); }
+    .secondary { margin-top:23px; font:500 .79rem/1.7 "DM Mono",monospace; color:var(--muted); }
+    .project-intro { display:flex; justify-content:space-between; align-items:end; gap:25px; margin-bottom:28px; }
+    .project-intro p { max-width:460px; margin:0; line-height:1.5; color:var(--muted); }
+    .projects { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+    .project { cursor:pointer; padding:0; text-align:left; color:var(--ink); background:var(--paper); overflow:hidden; transition:transform .2s; }
+    .project:hover { transform:translate(-4px,-4px); }
+    .project-art { height:205px; position:relative; overflow:hidden; border-bottom:var(--line) solid var(--ink); background:#a7eaf0; }
+    .project-art::before,.project-art::after { content:""; position:absolute; }
+    .project-art::before { width:100%; height:60%; bottom:0; background:#367c58; clip-path:polygon(0 100%,0 63%,22% 28%,35% 64%,58% 5%,75% 58%,100% 24%,100% 100%); }
+    .project-art::after { left:12%; right:12%; bottom:23px; height:22px; background:repeating-linear-gradient(90deg,#f9f4e4 0 18px,#182332 18px 23px); border:3px solid var(--ink); }
+    .project:nth-child(2) .project-art { background:#f2aa87; } .project:nth-child(2) .project-art::before { background:#59386c; }
+    .project:nth-child(3) .project-art { background:#d9fa50; } .project:nth-child(3) .project-art::before { background:#1c5471; }
+    .project:nth-child(4) .project-art { background:#a895e5; } .project:nth-child(4) .project-art::before { background:#e76683; }
+    .project-info { padding:18px; } .project-info small { font:500 .71rem "DM Mono",monospace; color:var(--muted); }
+    .project-info h3 { margin:7px 0 0; font-size:1.38rem; letter-spacing:-.05em; }
+    .project-info span { float:right; font:700 1.2rem "DM Mono",monospace; }
+    .about-panel { display:grid; grid-template-columns:1fr 1.35fr; gap:0; background:var(--paper); }
+    .about-art { min-height:340px; background:linear-gradient(45deg,transparent 49%,var(--ink) 49% 51%,transparent 51%),linear-gradient(-45deg,transparent 49%,var(--ink) 49% 51%,transparent 51%),var(--blue); background-size:32px 32px; border-right:var(--line) solid var(--ink); position:relative; }
+    .about-art::after { content:"< / >"; position:absolute; inset:0; display:grid; place-items:center; color:var(--ink); font:normal clamp(3rem,8vw,6rem) "Archivo Black",sans-serif; }
+    .about-copy { padding:38px; } .about-copy p { font-size:1.17rem; line-height:1.55; margin:0 0 22px; }
+    .contact { padding-top:22px; padding-bottom:100px; }
+    .contact-box { padding:42px; background:var(--green); color:#fffdf2; text-align:center; }
+    .contact-box h2 { max-width:760px; margin:auto; } .contact-box p { margin:19px auto 25px; max-width:500px; }
+    .contact-box .button { background:var(--lime); }
+    .modal { border:0; padding:0; max-width:min(590px,calc(100% - 30px)); color:var(--ink); background:var(--paper); box-shadow:10px 10px 0 var(--ink); }
+    .modal::backdrop { background:rgba(10,15,23,.72); backdrop-filter:blur(3px); }
+    .modal-content { padding:30px; position:relative; } .modal h3 { font:normal 2.4rem/.95 "Archivo Black",sans-serif; margin:12px 42px 14px 0; letter-spacing:-.06em; }
+    .modal p { line-height:1.55; } .modal .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; } .tag { border:2px solid var(--ink); padding:5px 8px; font:500 .7rem "DM Mono",monospace; }
+    .close { position:absolute; top:15px; right:15px; font-size:1.6rem; width:36px; height:36px; cursor:pointer; color:var(--ink); background:var(--lime); border:3px solid var(--ink); }
+    footer { border-top:var(--line) solid var(--ink); padding:23px 0; font:500 .75rem "DM Mono",monospace; display:flex; justify-content:space-between; gap:15px; }
+    @media(max-width:720px) { .site-header{top:7px}.nav-links{display:none}.hero{padding-top:104px;min-height:650px}.hero-grid,.about-panel{grid-template-columns:1fr}.hero-badge{justify-self:start;margin-top:13px}.sun{right:7%;top:92px;width:85px;height:85px}.mountain{height:265px}.skill-grid,.projects{grid-template-columns:1fr}.skill{min-height:145px}.about-art{min-height:185px;border-right:0;border-bottom:var(--line) solid var(--ink)}.about-copy,.contact-box{padding:27px 22px}.project-intro{display:block}.project-intro p{margin-top:16px}section{padding:65px 0}footer{display:block;line-height:2}.section-title{display:block}.section-no{display:block;margin-bottom:10px} }
+  </style>
+</head>
+<body>
+  <header class="site-header pixel-border"><nav><a class="brand" href="#top"><i></i>ADITYA.M</a><div class="nav-links"><a href="#skills">Skills</a><a href="#work">Work</a><a href="#about">About</a></div><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">◐ dark mode</button></nav></header>
+  <main id="top">
+    <section class="hero"><div class="pixel-sky"></div><div class="sun"></div><div class="mountain"></div><div class="wrap hero-grid"><div><p class="eyebrow"><span>✦</span> Hello, world! I'm</p><h1>ADITYA<br><em>MISHRA</em></h1><p class="hero-copy">Software Engineer <b>|</b> Backend Developer. I build reliable systems, useful products, and the occasional unexpected idea.</p><div class="actions"><a class="button" href="#work">View my work ↓</a><a class="button alt" href="Aditya_Mishra_Resume.pdf" download>Download resume ↗</a></div></div><aside class="hero-badge pixel-border"><div class="badge-head"><span>PLAYER_01</span><span>LVL 24</span></div><div class="avatar" aria-label="pixel avatar"></div><div class="status"><b></b> AVAILABLE FOR NEW QUESTS</div><a class="profile-resume" href="Aditya_Mishra_Resume.pdf" download>↓ DOWNLOAD RESUME (PDF)</a></aside></div></section>
+    <section id="skills"><div class="wrap"><div class="section-title"><span class="section-no">01 / ARSENAL</span><h2>TOOLS I<br>TRUST.</h2></div><div class="skill-grid"><article class="skill pixel-border"><span class="skill-number">01</span><i class="block"></i><h3>Python</h3></article><article class="skill pixel-border"><span class="skill-number">02</span><i class="block"></i><h3>Node.js</h3></article><article class="skill pixel-border"><span class="skill-number">03</span><i class="block"></i><h3>React</h3></article></div><p class="secondary">+ FASTAPI · JAVASCRIPT · POSTGRESQL · REDIS · DOCKER · AWS · LANGCHAIN · SCIKIT-LEARN</p></div></section>
+    <section id="work"><div class="wrap"><div class="project-intro"><div class="section-title"><span class="section-no">02 / SELECTED WORK</span><h2>PIXELS WITH<br>PURPOSE.</h2></div><p>Click a project card to open its mission briefing. Each solution begins with a useful problem and ends in clean, observable software.</p></div><div class="projects" id="projectGrid"></div></div></section>
+    <section id="terminal"><div class="wrap"><div class="section-title"><span class="section-no">03 / PLAYER CONSOLE</span><h2>TYPE A<br>COMMAND.</h2></div><div class="terminal-shell pixel-border" id="terminalShell"><div class="terminal-bar"><span>ADITYA_OS v1.0</span><span class="terminal-lights"><button type="button" id="closeTerminal" aria-label="Close terminal" title="Close terminal"></button><button type="button" id="minimizeTerminal" aria-label="Minimize terminal" title="Minimize terminal"></button><button type="button" id="maximizeTerminal" aria-label="Maximize terminal" title="Maximize terminal"></button></span></div><div class="terminal"><div class="terminal-output" id="terminalOutput" aria-live="polite"><p class="term-welcome">Welcome, explorer! You found the portfolio command block.</p><p class="term-answer">Type <b>help</b> to see available commands.</p></div><form class="terminal-input-row" id="terminalForm"><label for="terminalInput">ADITYA@WORLD:~$</label><input id="terminalInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="try: help" /><i class="cursor" aria-hidden="true"></i></form></div><div class="command-suggestions" aria-label="Command suggestions"><button type="button" data-command="help">help</button><button type="button" data-command="about">about</button><button type="button" data-command="projects">projects</button><button type="button" data-command="skills">skills</button><button type="button" data-command="contact">contact</button><button type="button" data-command="clear">clear</button></div></div><button class="reopen-terminal" id="reopenTerminal" type="button">▣ REOPEN PLAYER CONSOLE</button></div></section>
+    <section id="about"><div class="wrap"><div class="section-title"><span class="section-no">04 / ABOUT</span><h2>CURIOUS BY<br>DEFAULT.</h2></div><div class="about-panel pixel-border"><div class="about-art"></div><div class="about-copy"><p>I'm Aditya, an Electronics and Telecommunication Engineering student who enjoys turning complex systems into calm, useful experiences.</p><p>I gravitate toward backend architecture, AI applications, and products that solve an actual human problem - with an eye on performance along the way.</p><a class="button" href="mailto:aditya5214.isro@gmail.com">Say hello ↗</a></div></div></div></section>
+    <section class="contact"><div class="wrap"><div class="contact-box pixel-border"><p class="section-kicker">05 / TRANSMISSION OPEN</p><h2>BUILDING SOMETHING? LET'S TALK.</h2><p>Have an interesting system, product, or problem in mind? I’d love to hear about it.</p><a class="button" href="mailto:aditya5214.isro@gmail.com">aditya5214.isro@gmail.com ↗</a></div></div></section>
+  </main>
+  <footer class="wrap"><span>© <span id="year"></span> ADITYA MISHRA</span><a href="https://github.com/adityamishra5214" target="_blank" rel="noreferrer">GITHUB ↗</a></footer>
+  <dialog class="modal" id="projectModal"><div class="modal-content"><button class="close" aria-label="Close project details">×</button><span class="section-kicker" id="modalIndex"></span><h3 id="modalTitle"></h3><p id="modalDescription"></p><div class="tags" id="modalTags"></div></div></dialog>
+  <script>
+    const projects = [
+      { title:'AgentOps Lab', subtitle:'AI-assisted API migration', description:'An observability and migration platform for APIs. It combines AST-based analysis, LLM-generated patches, isolated testing, and GitHub pull-request automation to reduce the friction of modernizing services.', tags:['FastAPI','PostgreSQL','OpenAPI','Docker'] },
+      { title:'NetraNet', subtitle:'ML network diagnostics', description:'A machine-learning network diagnostics product built to identify root causes across five network states. The model reached approximately 92% measured accuracy while providing a usable operator interface.', tags:['Random Forest','FastAPI','React','ML'] },
+      { title:'Taxation Assistant', subtitle:'Ask documents, get answers', description:'A local RAG document question-answering system designed to make dense tax information easier to navigate without sending sensitive source material to an external service.', tags:['LangChain','Llama 3.2','FAISS','FastAPI'] },
+      { title:'Survival Power Bank', subtitle:'Research · patent pending', description:'A research project that brings together traditional electricity, solar, mechanical, and heat-energy sources in a multi-source emergency power concept.', tags:['Research','Embedded','Energy Systems'] }
+    ];
+    const grid = document.getElementById('projectGrid'); const modal = document.getElementById('projectModal');
+    projects.forEach((project, i) => { const card = document.createElement('button'); card.className='project pixel-border'; card.innerHTML=`<div class="project-art"></div><div class="project-info"><small>0${i+1} / ${project.subtitle}</small><span>↗</span><h3>${project.title}</h3></div>`; card.addEventListener('click',()=>openProject(project,i)); grid.appendChild(card); });
+    function openProject(project,index) { document.getElementById('modalIndex').textContent=`PROJECT 0${index+1} / ${project.subtitle.toUpperCase()}`; document.getElementById('modalTitle').textContent=project.title; document.getElementById('modalDescription').textContent=project.description; document.getElementById('modalTags').innerHTML=project.tags.map(tag=>`<span class="tag">${tag}</span>`).join(''); modal.showModal(); }
+    document.querySelector('.close').addEventListener('click',()=>modal.close()); modal.addEventListener('click',e=>{if(e.target===modal) modal.close()});
+    const termOutput=document.getElementById('terminalOutput'), termForm=document.getElementById('terminalForm'), termInput=document.getElementById('terminalInput');
+    const commands={
+      help:'COMMANDS UNLOCKED:\n  help      display this list\n  about     inspect player profile\n  projects  view completed quests\n  skills    open inventory\n  contact   send a signal\n  clear     clear terminal output',
+      about:'ADITYA MISHRA // SOFTWARE ENGINEER | BACKEND DEVELOPER\nA systems-minded builder exploring backend architecture, AI applications, and useful products. No creepers detected.',
+      projects:'QUEST LOG:\n• AgentOps Lab - AI-assisted API migration\n• NetraNet - ML network diagnostics\n• Taxation Assistant - local RAG Q&A\n• Survival Power Bank - energy research\n\nTip: scroll up and click a project card for the full briefing.',
+      skills:'INVENTORY:\n[Python] [Node.js] [React]\nBonus loot: FastAPI, PostgreSQL, Docker, AWS, LangChain, and Redis.',
+      contact:'SIGNAL READY:\nEmail: aditya5214.isro@gmail.com\nGitHub: github.com/adityamishra5214\n\nCarrier pigeon dispatched successfully. 🕊️'
+    };
+    function writeTerm(text, kind='term-answer'){const line=document.createElement('p');line.className=kind;line.textContent=text;termOutput.appendChild(line);termOutput.scrollTop=termOutput.scrollHeight;}
+    function runCommand(raw){const command=raw.trim().toLowerCase();if(!command)return;writeTerm(`ADITYA@WORLD:~$ ${command}`,'term-prompt');if(command==='clear'){termOutput.innerHTML='';return;}if(commands[command])writeTerm(commands[command]);else writeTerm(`Unknown command: ${command}. The villagers suggest trying “help”.`,'term-error');}
+    termForm.addEventListener('submit',event=>{event.preventDefault();runCommand(termInput.value);termInput.value='';});document.querySelectorAll('[data-command]').forEach(button=>button.addEventListener('click',()=>{runCommand(button.dataset.command);termInput.focus();}));
+    const terminalShell=document.getElementById('terminalShell'), reopenTerminal=document.getElementById('reopenTerminal');
+    document.getElementById('minimizeTerminal').addEventListener('click',()=>{terminalShell.classList.toggle('is-minimized');});
+    document.getElementById('maximizeTerminal').addEventListener('click',()=>{terminalShell.classList.toggle('is-maximized');});
+    document.getElementById('closeTerminal').addEventListener('click',()=>{terminalShell.classList.add('is-closed');reopenTerminal.classList.add('visible');});
+    reopenTerminal.addEventListener('click',()=>{terminalShell.classList.remove('is-closed','is-minimized','is-maximized');reopenTerminal.classList.remove('visible');termInput.focus();});
+    const toggle = document.getElementById('themeToggle'); const storedTheme = localStorage.getItem('portfolio-theme'); if(storedTheme==='dark') document.body.classList.add('dark');
+    function label(){ toggle.textContent=document.body.classList.contains('dark')?'◑ light mode':'◐ dark mode'; } label(); toggle.addEventListener('click',()=>{document.body.classList.toggle('dark');localStorage.setItem('portfolio-theme',document.body.classList.contains('dark')?'dark':'light');label();});
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
